@@ -1,0 +1,134 @@
+power_cycle_outlet:
+  name: Power cycle outlet
+  description: Turn an individual power strip outlet off, wait for the specified delay, and turn it back on.
+  fields:
+    entity_id:
+      name: Outlet entity
+      description: An entity belonging to the outlet you want to power cycle.
+      selector:
+        entity:
+          integration: tplink_powerstrips_ctp
+    device_id:
+      name: Outlet or strip device
+      description: The outlet device (or parent strip device when combined with outlet_index).
+      selector:
+        device:
+          integration: tplink_powerstrips_ctp
+    outlet_index:
+      name: Outlet index (1-based)
+      description: Optional 1-based outlet number when targeting a parent strip device.
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+    delay:
+      name: Off delay (seconds)
+      description: How many seconds to wait before turning the outlet back on.
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 300
+          unit_of_measurement: seconds
+
+all_outlets_on:
+  name: Turn all outlets on
+  description: Turn on all relay outlets on one or more power strips, with optional staggered startup to avoid inrush spikes.
+  fields:
+    device_id:
+      name: Power strip device
+      required: true
+      selector:
+        device:
+          integration: tplink_powerstrips_ctp
+    stagger_seconds:
+      name: Stagger delay (seconds)
+      description: Optional delay between turning on each consecutive outlet.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.5
+          unit_of_measurement: seconds
+
+all_outlets_off:
+  name: Turn all outlets off
+  description: Turn off all relay outlets on one or more power strips, with optional stagger delay.
+  fields:
+    device_id:
+      name: Power strip device
+      required: true
+      selector:
+        device:
+          integration: tplink_powerstrips_ctp
+    stagger_seconds:
+      name: Stagger delay (seconds)
+      description: Optional delay between turning off each consecutive outlet.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.5
+          unit_of_measurement: seconds
+
+set_outlet_alias:
+  name: Rename outlet on hardware
+  description: Update an outlet's native Kasa/Tapo alias directly on the power strip hardware.
+  fields:
+    entity_id:
+      name: Outlet entity
+      selector:
+        entity:
+          integration: tplink_powerstrips_ctp
+    device_id:
+      name: Outlet or strip device
+      selector:
+        device:
+          integration: tplink_powerstrips_ctp
+    outlet_index:
+      name: Outlet index (1-based)
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+    alias:
+      name: New outlet name
+      required: true
+      example: EdgeRouter 6P
+      selector:
+        text:
+
+sync_time:
+  name: Sync device clock
+  description: Synchronize the power strip's internal clock with Home Assistant's local time.
+  fields:
+    device_id:
+      name: Power strip device
+      required: true
+      selector:
+        device:
+          integration: tplink_powerstrips_ctp
+
+scan_network:
+  name: Scan network for TP-Link power strips
+  description: Discover TP-Link Kasa and Tapo power strips on the local network or a specific broadcast subnet.
+  fields:
+    target:
+      name: Broadcast target
+      description: Broadcast IP address (e.g., 255.255.255.255 or 192.168.14.255 for another VLAN).
+      default: "255.255.255.255"
+      selector:
+        text:
+    timeout:
+      name: Discovery timeout
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 30
+          unit_of_measurement: seconds

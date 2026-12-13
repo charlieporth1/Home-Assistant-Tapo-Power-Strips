@@ -1,0 +1,13 @@
+{
+  "domain": "tplink_powerstrips_ctp",
+  "name": "TP-Link Tapo & Kasa Power Strips (CTP)",
+  "codeowners": ["@charlieporth1"],
+  "config_flow": true,
+  "dependencies": ["network"],
+  "documentation": "https://github.com/charlieporth1/ha-tp-link-powerstrips-ctp",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/charlieporth1/ha-tp-link-powerstrips-ctp/issues",
+  "requirements": ["python-kasa>=0.10.0"],
+  "version": "1.0.0"
+}

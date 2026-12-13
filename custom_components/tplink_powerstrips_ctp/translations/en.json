@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add TP-Link Tapo or Kasa Power Strip",
+        "description": "Enter a strip's IP/hostname directly (recommended for cross-VLAN setups), or leave Host blank to scan for strips using the broadcast target. Credentials are only required for newer Tapo/Kasa KLAP/AES firmware.",
+        "data": {
+          "host": "Host / IP address (leave blank to discover)",
+          "broadcast_target": "Discovery broadcast address",
+          "alias": "Custom strip name (optional)",
+          "username": "TP-Link / Tapo Email (optional)",
+          "password": "TP-Link / Tapo Password (optional)"
+        }
+      },
+      "pick_device": {
+        "title": "Select Discovered Power Strip",
+        "description": "Choose the TP-Link Kasa or Tapo power strip you want to add.",
+        "data": {
+          "host": "Power Strip"
+        }
+      },
+      "auth": {
+        "title": "Authentication Required",
+        "description": "The power strip at {host} requires your TP-Link / Tapo account credentials for local KLAP/AES control. Make sure Third-Party Compatibility is enabled in the Tapo/Kasa app.",
+        "data": {
+          "username": "TP-Link / Tapo Email",
+          "password": "TP-Link / Tapo Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Power Strip",
+        "description": "Update your TP-Link / Tapo account credentials for {host}.",
+        "data": {
+          "username": "TP-Link / Tapo Email",
+          "password": "TP-Link / Tapo Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the TP-Link power strip. Verify the IP address and network reachability.",
+      "invalid_auth": "Invalid TP-Link / Tapo credentials. Verify your email/password and ensure Third-Party Compatibility is enabled.",
+      "not_a_power_strip": "The device at this address is not a multi-outlet power strip.",
+      "no_strips_found": "No unconfigured TP-Link Kasa or Tapo power strips were found on that broadcast address. Try entering the IP directly.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This TP-Link power strip is already configured.",
+      "reauth_successful": "Re-authentication succeeded."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TP-Link Power Strip Options",
+        "description": "Adjust polling interval and default outlet power-cycle behavior.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "power_cycle_delay": "Default power-cycle off delay (seconds)"
+        }
+      }
+    }
+  }
+}
